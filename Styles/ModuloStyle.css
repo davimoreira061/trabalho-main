@@ -1,0 +1,392 @@
+:root {
+    /* Cores */
+    --primary-color: #1263db;
+    --secondary-color: #1f7dd4;
+    --accent-color: #1d42e7;
+    --success-color: #4CAF50;
+    --background-gradient: linear-gradient(135deg, #369feb 0%, #010e18 100%);
+    --header-background: rgb(253, 250, 250);
+    --card-background: #fff;
+    --text-color-dark: #333;
+    --text-color-medium: #666;
+    --text-color-light: #fff;
+    --text-color-nav: #111944;
+    --shadow-color-light: rgba(0, 0, 0, 0.1);
+    --shadow-color-dark: rgba(0, 0, 0, 0.2);
+
+    /* Tipografia */
+    --font-family-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Outros */
+    --border-radius: 15px;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-main);
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background: var(--background-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding-top: 100px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+header {
+    background: var(--header-background);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-color-nav);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all var(--transition-speed) ease;
+}
+
+.nav-menu a:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.nav-menu a.active { /* Estilo para o link ativo na navegação */
+    background: var(--primary-color);
+    color: var(--text-color-light);
+}
+
+.hamburger { display: none; }
+
+/* --- Estilos Gerais de Seção --- */
+.modules-section {
+    padding: 3rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--text-color-light); /* Para seções em fundo gradiente */
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    display: block;
+    margin: 1rem auto;
+    border-radius: 2px;
+}
+
+/* --- Estilos Específicos para a Página de Módulos (Módulo.html) --- */
+
+.module-intro {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    color: var(--text-color-light);
+}
+
+.module-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.module-intro p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: var(--text-color-light);
+}
+
+.modules-grid {
+    display: grid;
+    /* Configuração responsiva para a grade de módulos */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 2rem 0;
+}
+
+.module-card {
+    background: var(--card-background);
+    border: 3px solid transparent; /* Adiciona a borda transparente para o estado 'active' */
+    padding: 2rem;
+    font-family: var(--font-family-main);
+    text-align: center; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Estilos de cartão */
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px var(--shadow-color-light);
+    transition: all var(--transition-speed) ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Barra de gradiente superior no card */
+.module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-color-dark);
+    border-color: var(--secondary-color); /* Adiciona borda de hover */
+}
+
+.module-card.active {
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.module-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.module-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-color-dark);
+    margin-bottom: 5px;
+}
+
+.module-card p {
+    color: var(--text-color-medium);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+/* Ocultando a lista de features dos cartões */
+.module-features {
+    display: none; 
+}
+
+
+/* --- Área de Detalhes do Módulo --- */
+.module-detail-container {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.module-detail-container h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+#module-detail-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #444;
+}
+
+#module-detail-content h3 {
+    color: var(--text-color-dark);
+    font-size: 1.5rem;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-left: 15px;
+    border-left: 4px solid var(--primary-color);
+}
+
+#module-detail-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+#module-detail-content ul li {
+    padding: 10px 0;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+}
+
+#module-detail-content ul li::before {
+    content: '✅';
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Notificações */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 8px;
+    color: var(--text-color-light);
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s, visibility 0.5s, transform 0.5s;
+    z-index: 2000;
+    min-width: 250px;
+    text-align: center;
+}
+
+.notification.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.notification.success {
+    background-color: var(--success-color);
+}
+
+.notification.error {
+    background-color: #f44336; /* Cor de erro */
+}
+
+/* Rodapé */
+footer {
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-color-light);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--header-background);
+        box-shadow: 0 4px 10px var(--shadow-color-dark);
+        padding: 1rem 0;
+        gap: 0;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .nav-menu.active {
+        transform: translateY(0);
+    }
+
+    .nav-menu li {
+        text-align: center;
+        width: 100%;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 25px;
+        cursor: pointer;
+    }
+    
+    .hamburger span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background: var(--text-color-nav);
+        border-radius: 3px;
+        transition: all 0.3s linear;
+    }
+
+    .hamburger.open span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    .hamburger.open span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.open span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-intro h2 {
+        font-size: 2rem;
+    }
+}

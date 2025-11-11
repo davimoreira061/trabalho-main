@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulos - SGRH</title>
+    <!-- Adicionando o link para o CSS principal (para o header/footer) -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../Styles/ModuloStyle.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo-link">
+                <img src="../img/logo.png" alt="Logo SGRH" width="220" height="55" onerror="this.onerror=null; this.src='https://placehold.co/220x55/264653/ffffff?text=SGRH+Logo'">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Início</a></li>
+                <li><a href="./Modulo.html" class="active">Módulos</a></li>
+                <li><a href="./Login.html">Login</a></li>
+                <li><a href="./Sobre.html">Sobre</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="modules" class="modules-section">
+            <div class="module-intro">
+                <h2 class="section-title">Módulos do Sistema</h2>
+                <p>Clique em qualquer módulo abaixo para ver detalhes completos sobre suas funcionalidades e benefícios.</p>
+            </div>
+            
+            <div class="modules-grid">
+                <!-- Módulo 1: Gestão de Colaboradores -->
+                <button type="button" class="module-card" data-module="colaboradores" onclick="showModuleDetails('colaboradores')">
+                    <span class="module-icon">👥</span>
+                    <h3>Gestão de Colaboradores</h3>
+                    <p>Gerencie todas as informações dos seus colaboradores de forma centralizada.</p>
+                </button>
+
+                <!-- Módulo 2: Folha de Pagamento -->
+                <button type="button" class="module-card" data-module="pagamento" onclick="showModuleDetails('pagamento')">
+                    <span class="module-icon">💰</span>
+                    <h3>Folha de Pagamento</h3>
+                    <p>Automatize os cálculos de salários, benefícios e descontos.</p>
+                </button>
+
+                <!-- Módulo 3: Avaliações de Desempenho -->
+                <button type="button" class="module-card" data-module="desempenho" onclick="showModuleDetails('desempenho')">
+                    <span class="module-icon">📊</span>
+                    <h3>Avaliações de Desempenho</h3>
+                    <p>Acompanhe e avalie o desempenho dos colaboradores.</p>
+                </button>
+
+                <!-- Módulo 4: Gestão de Treinamentos -->
+                <button type="button" class="module-card" data-module="treinamento" onclick="showModuleDetails('treinamento')">
+                    <span class="module-icon">🎓</span>
+                    <h3>Gestão de Treinamentos</h3>
+                    <p>Organize e acompanhe os treinamentos dos colaboradores.</p>
+                </button>
+
+                <!-- Módulo 5: Gestão de Acessos -->
+                <button type="button" class="module-card" data-module="acesso" onclick="showModuleDetails('acesso')">
+                    <span class="module-icon">🔐</span>
+                    <h3>Gestão de Acessos</h3>
+                    <p>Controle seguro de usuários e permissões do sistema.</p>
+                </button>
+
+                <!-- Módulo 6: Relatórios e Dashboards -->
+                <button type="button" class="module-card" data-module="relatorios" onclick="showModuleDetails('relatorios')">
+                    <span class="module-icon">📈</span>
+                    <h3>Relatórios e Dashboards</h3>
+                    <p>Visualize indicadores e métricas importantes do RH.</p>
+                </button>
+            </div>
+
+             <!-- Área de Conteúdo Detalhado Injetado pelo JavaScript -->
+            <section id="module-detail-container" class="module-detail-container hidden">
+                <h2 id="module-detail-title"></h2>
+                <div id="module-detail-content">
+                    <!-- O conteúdo será injetado aqui -->
+                </div>
+            </section>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SGRH. Desenvolvido com tecnologia de ponta para otimizar a gestão de pessoas.</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+    <script src="../main.js"></script>
+</body>
+</html>

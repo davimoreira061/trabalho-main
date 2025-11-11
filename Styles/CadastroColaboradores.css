@@ -1,0 +1,117 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 20px;
+    position: relative;
+    border-bottom: 2px solid #e0e0e0;
+  }
+  
+  .header h1 {
+    color: #222;
+    font-size: 1.8rem;
+    margin: 0;
+  }
+  
+  .back-button {
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #007BFF;
+    transition: color 0.2s;
+  }
+  
+  .back-button:hover {
+    color: #0056b3;
+  }
+  
+  .main-content {
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  
+  .form-section h2,
+  .list-section h2 {
+    color: #333;
+    border-bottom: 2px solid #007BFF;
+    display: inline-block;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+  }
+  
+  .colaborador-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .form-group label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #555;
+  }
+  
+  .form-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.2s;
+  }
+  
+  .form-group input:focus {
+    border-color: #007BFF;
+    outline: none;
+  }
+  
+  .btn-primary {
+    align-self: flex-start;
+    background-color: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+  
+  .colaborador-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+  }
+  
+  .colaborador-item {
+    background: #f9fafc;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
